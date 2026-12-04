@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inspira Financial – Create Username &amp; Password</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="logo">Inspira Financial</span><a href="index.html">Sign in</a></header>
+<div class="demo">DEMO SITE &ndash; fictional data only. Not affiliated with a real financial institution.</div>
+<form class="card" id="f">
+  <h1>Create your username and password</h1>
+  <p class="muted">Set up online access to your retirement account.</p>
+  <label for="u">Username</label><input id="u" autocomplete="username">
+  <label for="p">Password</label><input id="p" type="password" autocomplete="new-password">
+  <label for="c">Confirm password</label><input id="c" type="password" autocomplete="new-password">
+  <button type="submit">Create account</button>
+  <div class="alt">Already registered? <a href="index.html">Sign in</a></div>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u=document.getElementById('u').value.trim();
+  if(u) sessionStorage.setItem('username',u);
+  sessionStorage.setItem('new','1');
+  location.href='account.html';
+});
+</script>
+</body></html>

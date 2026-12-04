@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inspira Financial – My Account</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="logo">Inspira Financial</span><a href="index.html" id="out">Sign out</a></header>
+<div class="demo">DEMO SITE &ndash; fictional data only. Not affiliated with a real financial institution.</div>
+<main>
+  <div class="banner" id="welcome" hidden>Your online access has been created. Welcome to Inspira Financial!</div>
+  <div class="panel summary">
+    <div>
+      <div class="muted">Welcome back, <span id="who">Member</span></div>
+      <h2 style="margin:4px 0">IRA Rollover</h2>
+      <div class="muted">Account number: <strong>IRA-7734-0912</strong> &middot; Traditional IRA (Rollover from 401(k))</div>
+    </div>
+    <div style="text-align:right">
+      <div class="muted">Total balance</div>
+      <div class="big" id="total"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Holdings</h3>
+    <table>
+      <thead><tr><th>Investment</th><th>Ticker</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Value</th><th class="n">% of account</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="panel muted">
+    Account opened: 03/14/2025 &middot; Source: Transfer from former employer 401(k) plan &middot; This is a demo site with fictional data.
+  </div>
+</main>
+<script>
+const holdings=[
+  {n:'Cash (Settlement Fund)',t:'—',s:null,p:null,v:4250.00},
+  {n:'Vanguard 500 Index Admiral',t:'VFIAX',s:62.418,p:512.30,v:null},
+  {n:'Fidelity Contrafund',t:'FCNTX',s:480.126,p:21.84,v:null},
+  {n:'American Funds Growth Fund of America R6',t:'RGAGX',s:155.332,p:78.15,v:null},
+  {n:'PIMCO Total Return Institutional',t:'PTTRX',s:910.774,p:8.92,v:null},
+  {n:'T. Rowe Price Retirement 2045',t:'TRRKX',s:300.215,p:24.60,v:null},
+];
+holdings.forEach(h=>{if(h.v===null)h.v=+(h.s*h.p).toFixed(2)});
+const total=holdings.reduce((a,h)=>a+h.v,0);
+const $=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'});
+document.getElementById('total').textContent=$(total);
+document.getElementById('rows').innerHTML=holdings.map(h=>`<tr><td>${h.n}</td><td>${h.t}</td><td class="n">${h.s??'—'}</td><td class="n">${h.p?$(h.p):'—'}</td><td class="n">${$(h.v)}</td><td class="n">${(h.v/total*100).toFixed(1)}%</td></tr>`).join('');
+const u=sessionStorage.getItem('username');
+if(u)document.getElementById('who').textContent=u;
+if(sessionStorage.getItem('new')){document.getElementById('welcome').hidden=false;sessionStorage.removeItem('new')}
+</script>
+</body></html>

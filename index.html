@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inspira Financial – Sign In</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="logo">Inspira Financial</span><a href="register.html">Create account</a></header>
+<div class="demo">DEMO SITE &ndash; fictional data only. Not affiliated with a real financial institution.</div>
+<form class="card" id="f">
+  <h1>Sign in to your account</h1>
+  <label for="u">Username</label><input id="u" autocomplete="username">
+  <label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
+  <button type="submit">Sign in</button>
+  <div class="alt">First time here? <a href="register.html">Claim your account</a></div>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u=document.getElementById('u').value.trim();
+  if(u) sessionStorage.setItem('username',u);
+  location.href='account.html';
+});
+</script>
+</body></html>
