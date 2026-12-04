@@ -8,9 +8,9 @@
   <div class="banner" id="welcome" hidden>Your online access has been created. Welcome to Inspira Financial!</div>
   <div class="panel summary">
     <div>
-      <div class="muted">Welcome back, <span id="who">Member</span></div>
+      <div class="muted">Welcome back, Geeta Singh</div>
       <h2 style="margin:4px 0">IRA Rollover</h2>
-      <div class="muted">Account number: <strong>IRA-7734-0912</strong> &middot; Traditional IRA (Rollover from 401(k))</div>
+      <div class="muted">Account number: <strong>IRA-7734-0912</strong></div>
     </div>
     <div style="text-align:right">
       <div class="muted">Total balance</div>
@@ -25,7 +25,7 @@
     </table>
   </div>
   <div class="panel muted">
-    Account opened: 03/14/2025 &middot; Source: Transfer from former employer 401(k) plan &middot; This is a demo site with fictional data.
+    Account opened: 03/14/2026 &middot; Source: Transfer from former employer 401(k) plan &middot; This is a demo site with fictional data.
   </div>
 </main>
 <script>
@@ -42,8 +42,6 @@ const total=holdings.reduce((a,h)=>a+h.v,0);
 const $=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'});
 document.getElementById('total').textContent=$(total);
 document.getElementById('rows').innerHTML=holdings.map(h=>`<tr><td>${h.n}</td><td>${h.t}</td><td class="n">${h.s??'—'}</td><td class="n">${h.p?$(h.p):'—'}</td><td class="n">${$(h.v)}</td><td class="n">${(h.v/total*100).toFixed(1)}%</td></tr>`).join('');
-const u=sessionStorage.getItem('username');
-if(u)document.getElementById('who').textContent=u;
 if(sessionStorage.getItem('new')){document.getElementById('welcome').hidden=false;sessionStorage.removeItem('new')}
 </script>
 </body></html>
