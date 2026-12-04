@@ -1,22 +1,63 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Inspira Financial – Sign In</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8">
+<title>Inspira Financial – Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--navy:#1b1f5e;--navy-dark:#12154a;--yellow:#f6cd3b;--lav:#8f95ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.demo{background:#fff3cd;color:#664d03;text-align:center;padding:6px 12px;font-size:13px}
+.util{background:var(--navy-dark);display:flex;justify-content:flex-end;gap:48px;padding:14px 8%;font-size:15px;font-weight:500}
+.chev::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 10px}
+nav{display:flex;align-items:center;padding:16px 8%}
+.logo{color:var(--yellow);font-size:52px;font-weight:700;letter-spacing:-2px;line-height:.9;margin-right:48px}
+.logo small{display:block;font-size:11px;letter-spacing:1.5px;font-weight:700;margin-top:2px}
+nav .links{display:flex;gap:48px;font-size:18px;font-weight:500;flex:1}
+.btn{background:var(--yellow);color:var(--navy-dark);font-weight:600;border-radius:10px;padding:16px 26px;font-size:18px;display:inline-block}
+.promo{margin:18px 8% 0;height:62px;display:flex;align-items:center;gap:24px;padding:0 24px;background:#fdf6e9;color:#14163f;overflow:hidden;position:relative}
+.promo b{font-family:Georgia,serif;font-size:24px}
+.promo span{font-size:11px;display:block;font-family:Arial,sans-serif;font-weight:400}
+.promo .pill{border:1.5px solid #14163f;border-radius:20px;padding:6px 18px;font-size:13px;font-family:Arial,sans-serif}
+.promo .riser{position:absolute;right:0;top:0;bottom:0;width:50%;background:#050a2e;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:30px;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.hero{position:relative;margin-top:60px;min-height:820px;text-align:center;overflow:hidden;
+ background-color:var(--navy);
+ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px}
+.hero .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:130px 24px 0}
+.eyebrow{color:var(--lav);font-weight:700;font-size:22px;letter-spacing:.3px}
+h1{font-family:"Arial Narrow","Helvetica Neue Condensed",Impact,sans-serif;font-stretch:condensed;font-weight:400;font-size:104px;line-height:.98;margin:34px 0 40px;transform:scaleX(.82);transform-origin:center}
+.hero p{font-size:26px;line-height:1.55;max-width:800px;margin:0 auto 40px}
+.hero .btn{font-size:21px;padding:22px 38px}
+.ph{position:absolute;border-radius:22px;z-index:1;background:linear-gradient(135deg,#6f77d9,#c9a47e);opacity:.9}
+.p1{left:14%;top:90px;width:140px;height:180px}
+.p2{left:5.5%;top:300px;width:250px;height:250px;background:linear-gradient(135deg,#9aa4c9,#3c4a73)}
+.p3{left:16.5%;top:595px;width:110px;height:110px;background:linear-gradient(135deg,#d9a14e,#6b4a2a)}
+.p4{right:15.5%;top:75px;width:116px;height:116px;background:linear-gradient(135deg,#e0b080,#4a5b8c)}
+.p5{right:5.5%;top:220px;width:235px;height:290px;background:linear-gradient(135deg,#a6b9d8,#8c6a58)}
+.p6{right:14%;top:565px;width:120px;height:148px;background:linear-gradient(135deg,#7da38c,#3f3a2e)}
+.band{height:24px;background:#3d4a9e}
+@media(max-width:900px){h1{font-size:56px;transform:none}.ph{display:none}nav .links{display:none}.util{gap:20px}.promo .riser{display:none}}
+</style></head>
 <body>
-<header><span class="logo">Inspira Financial</span><a href="register.html">Create account</a></header>
 <div class="demo">DEMO SITE &ndash; fictional data only. Not affiliated with a real financial institution.</div>
-<form class="card" id="f">
-  <h1>Sign in to your account</h1>
-  <label for="u">Username</label><input id="u" autocomplete="username">
-  <label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
-  <button type="submit">Sign in</button>
-  <div class="alt">First time here? <a href="register.html">Claim your account</a></div>
-</form>
-<script>
-document.getElementById('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const u=document.getElementById('u').value.trim();
-  if(u) sessionStorage.setItem('username',u);
-  location.href='account.html';
-});
-</script>
+<div class="util"><a href="#">Accountholder support</a><a href="#">Search &#9906;</a><a class="chev" href="login.html">Log in</a></div>
+<nav>
+  <a class="logo" href="index.html">inspira<small>FINANCIAL</small></a>
+  <div class="links"><a class="chev" href="#">Solutions</a><a class="chev" href="#">Who we serve</a><a class="chev" href="#">About</a></div>
+  <a class="btn" href="#">Talk to sales</a>
+</nav>
+<div class="promo"><div><b>Meet Riser Benefits</b><span>The next generation of connected benefits</span></div><a class="pill" href="#">Discover more</a><div class="riser">Riser</div></div>
+<section class="hero">
+  <div class="ph p1"></div><div class="ph p2"></div><div class="ph p3"></div>
+  <div class="ph p4"></div><div class="ph p5"></div><div class="ph p6"></div>
+  <div class="in">
+    <div class="eyebrow">GET STARTED WITH INSPIRA</div>
+    <h1>Delivering solutions that solve complex business challenges</h1>
+    <p>Inspira Financial enables better health and greater wealth with comprehensive, integrated financial wellness solutions for businesses of all sizes and the people they serve.</p>
+    <a class="btn" href="#">Find your solution match</a>
+  </div>
+</section>
+<div class="band"></div>
+<!-- Fin AI Agent: paste the Fin messenger snippet here -->
 </body></html>
